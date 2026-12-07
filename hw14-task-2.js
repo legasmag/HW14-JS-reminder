@@ -1,9 +1,12 @@
-function  findMax(numbers) {
-    if (numbers.length === 0) {
+function findMax(numbers) {
+    if (!Array.isArray(numbers) || numbers.length === 0)
         return null;
-    }
     let max = numbers[0];
+    if (!isFiniteNumber(max))
+        return null;
     for (let i = 1; i < numbers.length; i++) {
+        if (!isFiniteNumber(numbers[i]))
+            return null;
         if (numbers[i] > max) {
             max = numbers[i];
         }
@@ -11,10 +14,9 @@ function  findMax(numbers) {
     return max;
 }
 
-function  findMinPositiveIndex(numbers) {
-    if (numbers.length === 0) {
+function findMinPositiveIndex(numbers) {
+    if (numbers.length === 0)
         return -1;
-    }
     let minPositiveIndex = -1;
     let minPositiveValue = Infinity;
     for (let i = 0; i < numbers.length; i++) {
@@ -26,7 +28,7 @@ function  findMinPositiveIndex(numbers) {
     return minPositiveIndex;
 }
 
-let arr = [4, 3, 2]; 
+let arr = [4, 3, 2];
 console.log(findMax(arr)); // 4
 console.log(findMinPositiveIndex(arr)); // 2
 console.log('====================');

@@ -1,19 +1,24 @@
+function isFiniteNumber(value) {
+    return typeof value === 'number' && Number.isFinite(value);
+}
+
 function findNumberIndex(values, target) {
-    let tmp = 0;
+    if (!Array.isArray(values) || !isFiniteNumber(target))
+        return -1;
+
     for (let i = 0; i < values.length; i++) {
-        if (typeof values[i] === 'number' && Number.isFinite(values[i])) {
-            if (target === values[i]) {
-                return i;
-            }
-        }
-        else {
-            if (typeof +values[i] === 'number' && Number.isFinite(+values[i])) {
-                tmp = +values[i];
-                if (target === tmp) {
-                    return i;
-                }
-            }
-        }
+        const item = values[i];
+        let number;
+
+        if (typeof item === 'number') {
+            number = item;
+        } else if (typeof item === 'string' && item.trim() !== '') {
+            number = Number(item);
+        } else
+            continue;
+
+        if (Number.isFinite(number) && number === target)
+            return i;
     }
     return -1
 }
